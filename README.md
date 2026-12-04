@@ -31,12 +31,21 @@ Classification uses CUDA devices 0â€“3; survival prediction uses CUDA devices 0â
 
 ## Pretrained checkpoints
 
-Download the two pretrained encoders from [RMLA pretrained weights](https://github.com/zhuyi-models/RMLA/releases/tag/weights-v1.0):
+Download all 11 archive parts (`RMLA-weights.zip.001` through `RMLA-weights.zip.011`) from [RMLA pretrained weights](https://github.com/zhuyi-models/RMLA/releases/tag/weights-v1.0) into the same folder. Open the first part with 7-Zip and extract it into the code root. The archive contains both pretrained encoders and creates their default directories.
 
-- [LongCLIP](https://github.com/zhuyi-models/RMLA/releases/download/weights-v1.0/rank0-09-14--03_39_52_epoch2-num_batches_per_epoch24922-loss11.357364654541016-longclip.pt)
-- [InfMAE](https://github.com/zhuyi-models/RMLA/releases/download/weights-v1.0/checkpoint-299.pth)
+From Bash, run:
 
-Place the files under `MAE_And_CLIP_Joint_Pretrain_PT/` using the following paths:
+```bash
+mkdir -p MAE_And_CLIP_Joint_Pretrain_PT
+for part in {001..011}; do
+  curl --fail --location --retry 5 --continue-at - \
+    "https://github.com/zhuyi-models/RMLA/releases/download/weights-v1.0/RMLA-weights.zip.$part" \
+    --output "MAE_And_CLIP_Joint_Pretrain_PT/RMLA-weights.zip.$part" || exit 1
+done
+7z x MAE_And_CLIP_Joint_Pretrain_PT/RMLA-weights.zip.001 -o.
+```
+
+The extracted checkpoint paths are:
 
 ```text
 Long_CLIP/checkpoints/trainVisionMLP_and_LastVit_on_all_data/
