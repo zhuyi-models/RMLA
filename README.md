@@ -31,8 +31,12 @@ Classification uses CUDA devices 0â€“3; survival prediction uses CUDA devices 0â
 
 ## Pretrained checkpoints
 
-Place the pretrained checkpoints under `MAE_And_CLIP_Joint_Pretrain_PT/`
-using the following default paths:
+Download the two pretrained encoders from [RMLA pretrained weights](https://github.com/zhuyi-models/RMLA/releases/tag/weights-v1.0):
+
+- [LongCLIP](https://github.com/zhuyi-models/RMLA/releases/download/weights-v1.0/rank0-09-14--03_39_52_epoch2-num_batches_per_epoch24922-loss11.357364654541016-longclip.pt)
+- [InfMAE](https://github.com/zhuyi-models/RMLA/releases/download/weights-v1.0/checkpoint-299.pth)
+
+Place the files under `MAE_And_CLIP_Joint_Pretrain_PT/` using the following paths:
 
 ```text
 Long_CLIP/checkpoints/trainVisionMLP_and_LastVit_on_all_data/
