@@ -31,19 +31,16 @@ Classification uses CUDA devices 0â€“3; survival prediction uses CUDA devices 0â
 
 ## Pretrained checkpoints
 
-Download all 11 archive parts (`RMLA-weights.zip.001` through `RMLA-weights.zip.011`) from [RMLA pretrained weights](https://github.com/zhuyi-models/RMLA/releases/tag/weights-v1.0) into the same folder. Open the first part with 7-Zip and extract it into the code root. The archive contains both pretrained encoders and creates their default directories.
-
-From Bash, run:
+Download [MAE_And_CLIP_Joint_Pretrain_PT.zip](https://huggingface.co/zhuyi030405/RMLA/resolve/main/MAE_And_CLIP_Joint_Pretrain_PT.zip?download=true) from the [RMLA model repository on Hugging Face](https://huggingface.co/zhuyi030405/RMLA). Extract the ZIP into the code root; it contains the `MAE_And_CLIP_Joint_Pretrain_PT/` directory and the two pretrained encoder checkpoints.
 
 ```bash
-mkdir -p MAE_And_CLIP_Joint_Pretrain_PT
-for part in {001..011}; do
-  curl --fail --location --retry 5 --continue-at - \
-    "https://github.com/zhuyi-models/RMLA/releases/download/weights-v1.0/RMLA-weights.zip.$part" \
-    --output "MAE_And_CLIP_Joint_Pretrain_PT/RMLA-weights.zip.$part" || exit 1
-done
-7z x MAE_And_CLIP_Joint_Pretrain_PT/RMLA-weights.zip.001 -o.
+curl --fail --location --retry 5 --continue-at - \
+  "https://huggingface.co/zhuyi030405/RMLA/resolve/main/MAE_And_CLIP_Joint_Pretrain_PT.zip" \
+  --output MAE_And_CLIP_Joint_Pretrain_PT.zip
+unzip MAE_And_CLIP_Joint_Pretrain_PT.zip -d .
 ```
+
+[SHA256SUMS.txt](https://huggingface.co/zhuyi030405/RMLA/resolve/main/SHA256SUMS.txt) provides checksums for the archive and the extracted checkpoints.
 
 The extracted checkpoint paths are:
 
